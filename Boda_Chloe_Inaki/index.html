@@ -26,7 +26,6 @@
             background-color: #fff; 
             line-height: 1.6; 
             font-weight: 400;
-            /* CORRECCIÓN CRÍTICA MÓVIL: */
             width: 100%;
             overflow-x: hidden; 
         }
@@ -96,7 +95,7 @@
             flex-direction: column;
             align-items: center;
             margin-bottom: 20px;
-            width: 100%; /* Asegura que no desborde */
+            width: 100%; 
         }
 
         .title-names {
@@ -170,7 +169,7 @@
             gap: 20px;
             font-family: var(--font-serif);
             color: #777;
-            flex-wrap: wrap; /* Evita desborde en pantallas muy pequeñas */
+            flex-wrap: wrap; 
             justify-content: center;
         }
         .time-box { text-align: center; position: relative; min-width: 50px; }
@@ -197,8 +196,8 @@
             padding: 90px 20px; 
             max-width: 1000px; 
             margin: 0 auto;
-            width: 100%; /* Asegura ajuste */
-            overflow: hidden; /* Evita desbordes internos */
+            width: 100%; 
+            overflow: hidden; 
         }
 
         /* GALERÍA */
@@ -211,7 +210,7 @@
         }
         .gallery-img:hover { transform: scale(1.02); }
 
-        /* GRAN DÍA (EL PROBLEMÁTICO) */
+        /* GRAN DÍA */
         .day-grid { 
             display: grid; 
             grid-template-columns: 1fr 1fr; 
@@ -225,7 +224,6 @@
             border: 1px solid #eee; 
             background: white; 
             transition: 0.3s;
-            /* Asegura que la tarjeta no sea más ancha que su contenedor */
             width: 100%; 
             box-sizing: border-box; 
         }
@@ -279,24 +277,14 @@
         }
 
         /* =========================================
-           MEDIA QUERIES (MÓVIL - ARREGLO ESPACIO)
+           MEDIA QUERIES (MÓVIL)
            ========================================= */
         @media (max-width: 768px) {
-            .day-grid { 
-                grid-template-columns: 1fr; 
-                gap: 30px; /* Reducido gap */
-            }
-            
-            /* CORRECCIÓN TARJETAS MÓVIL */
-            .day-card {
-                padding: 25px 15px; /* Menos padding lateral para que quepan bien */
-            }
-
+            .day-grid { grid-template-columns: 1fr; gap: 30px; }
+            .day-card { padding: 25px 15px; }
             header { padding: 20px; }
             .border-frame { top: 15px; left: 15px; right: 15px; bottom: 15px; }
             .gallery-container { column-count: 1; }
-            
-            /* Ajuste IBAN móvil */
             .iban-container { padding: 15px 10px; }
             .iban-box { font-size: 0.9rem; letter-spacing: 1px; }
         }
@@ -527,7 +515,14 @@
             }
         }, 1000);
 
-        // IDIOMAS
+        // ENLACES TYPEFORM POR IDIOMA
+        const typeformLinks = {
+            es: "https://ignaciojordn.typeform.com/to/xJuKH8z8",
+            en: "https://ignaciojordn.typeform.com/to/ue0qcgKk",
+            fr: "https://ignaciojordn.typeform.com/to/uETVMdW3"
+        };
+
+        // TEXTOS Y TRADUCCIONES
         const translations = {
             es: {
                 "nav-history": "Nosotros",
@@ -658,6 +653,7 @@
         };
 
         function setLanguage(lang) {
+            // Actualizar textos
             const elements = document.querySelectorAll('[data-key]');
             elements.forEach(element => {
                 const key = element.getAttribute('data-key');
@@ -665,6 +661,14 @@
                     element.innerText = translations[lang][key];
                 }
             });
+
+            // Actualizar enlace Typeform
+            const rsvpBtn = document.querySelector('#rsvp .btn');
+            if(rsvpBtn && typeformLinks[lang]) {
+                rsvpBtn.href = typeformLinks[lang];
+            }
+
+            // Actualizar estado de banderas
             document.querySelectorAll('.lang-btn').forEach(btn => btn.classList.remove('active'));
             if(lang === 'es') document.querySelector('.lang-btn:nth-child(1)').classList.add('active');
             if(lang === 'en') document.querySelector('.lang-btn:nth-child(2)').classList.add('active');
